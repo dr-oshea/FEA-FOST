@@ -145,8 +145,15 @@ switch constitutiveModel
         % retrive testing parameters
         E = modelData(2);
         v = modelData(3); 
-        lambda = E*v/((1+v)*(1-2*v));
+
+        PLANAR = 1;     % 1 = plane stress, 2 = plane strain
+        
         mu = E/(1+v);
+        if dimensions == 2 && PLANAR == 1
+            lambda = E*v/((1+v)*(1-v));
+        else
+            lambda = E*v/((1+v)*(1-2*v));
+        end
 
         S = lambda * trace(E2) * I + mu * E2;
 

@@ -22,7 +22,7 @@ dofN = 2;
 phi = deg2rad(theta);
 
 % Global Element Constitutive Law
-[~,C] = Get_S_CC(zeros(2),model_data);
+[~,C] = Get_S_CC(eye(2),model_data);
 C = T2M(C);
 
 [T4,~,~,~,~]=Transform2(phi);
@@ -31,7 +31,7 @@ Cg = inv(T4) * C * T4 ;
 %% GAUSSIAN INTEGRATION
 
 % Retrieve Gauss points
-[int_point,int_weight] = GaussPoints(3);
+[int_point,int_weight] = GaussPoints(2);
 
 % Initialise K and B matrices
 K0e  = zeros(ndsPerElem*dofN,ndsPerElem*dofN); 

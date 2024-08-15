@@ -133,7 +133,7 @@ for nn = 1 : N
             % A1m = T2M(A1);
 
             % Get PK2 stress tensor, and tangent stiffness tensor           
-            [Smat,~] = Get_S_CC(GradU, input.model);
+            [Smat,~] = Get_S_CC(F, input.model);
             Svec = M2V(Smat);
 
             % Deformation Gradient vector
