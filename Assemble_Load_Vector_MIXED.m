@@ -1,4 +1,4 @@
-function Pg = Assemble_Load_Vector(Q,input,dofPerNode,nodesPerElem,elementType)
+function Pg = Assemble_Load_Vector_MIXED(Q,input,dofPerNode,nodesPerElem,elementType)
 
 % This script assembles the global load vector by generating the load
 % vector for each given element. Stores in a sparse array
@@ -17,7 +17,6 @@ function Pg = Assemble_Load_Vector(Q,input,dofPerNode,nodesPerElem,elementType)
 PROGRESS = 0;
 
 % 
-dofPerNode = size(input.ND,2)-1;
 nNodes = size(input.ND,1);
 totalDOFS = dofPerNode * nNodes;
 
@@ -48,7 +47,7 @@ for ele=1:numE
     
     %%   2D QUADRILATERAL ELEMENT
 
-    if type == 1
+    if elementType == 1
         
         % Equivalent global node number of local nodes
         node1 = find(input.ND(:,1)==input.EL(ele,3));
@@ -84,7 +83,7 @@ for ele=1:numE
        
     end
 
-    if type == 2
+    if elementType == 2
         
         % Equivalent global node number of local nodes
         node1 = find(input.ND(:,1)==input.EL(ele,3));
@@ -132,8 +131,7 @@ for ele=1:numE
         theta = input.EL(ele,end);
         
         %% Determine element load vector
-%         Pe = Element_Load_Vector_3D(q,localCoords,theta,input.L0,input.M0);
-        Pe = Element_Load_Vector_3D_TANGENT(q,localCoords,theta,input.model);
+        Pe = Element_Load_Vector_3D_TANGENT_MIXED(q,localCoords,theta,input.model);
         
         %% Assemble element load vector to global load vector
         
